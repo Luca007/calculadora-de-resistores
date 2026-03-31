@@ -1,0 +1,186 @@
+/* ─── Resistor display & band selector ──────────────────────────────────── */
+
+.calculator-section {
+  padding: clamp(16px, 4vw, 32px) clamp(20px, 5vw, 48px);
+}
+
+/* ── SVG resistor display ────────────────────────────────────────────────── */
+.resistor-display {
+  display: block;
+  width: min(600px, 100%);
+  height: auto;
+  margin: 0 auto clamp(12px, 3vw, 20px);
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.08));
+}
+
+/* ── Result value ─────────────────────────────────────────────────────────── */
+.result-display {
+  text-align: center;
+  margin: 4px 0 clamp(20px, 4vw, 28px);
+}
+
+.result-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  background: var(--primary-subtle);
+  border: 2px solid var(--border-focus);
+  border-radius: var(--radius-lg);
+  padding: 10px 24px;
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  font-weight: 700;
+  color: var(--primary-text);
+  transition: var(--transition-theme);
+}
+
+.result-value .ohm { font-weight: 400; font-size: 0.85em; }
+.result-value .tolerance {
+  margin-left: 8px;
+  font-size: 0.6em;
+  font-weight: 500;
+  color: var(--text-muted);
+  align-self: center;
+}
+
+/* ── Band selector grid ──────────────────────────────────────────────────── */
+.band-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+/* ── Individual color picker ─────────────────────────────────────────────── */
+.color-picker {
+  position: relative;
+}
+
+.band-role-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-subtle);
+  margin-bottom: 4px;
+  padding-left: 2px;
+}
+
+.color-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
+  min-height: 44px; /* WCAG touch target */
+}
+
+.color-button:hover,
+.color-button:focus-visible {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+  outline: none;
+}
+
+.color-button .color-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 2px solid rgba(0,0,0,.15);
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.1);
+  transition: transform var(--transition);
+}
+
+.color-button:hover .color-swatch {
+  transform: scale(1.15);
+}
+
+.color-button .chevron {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--text-subtle);
+  transition: transform var(--transition);
+}
+
+.color-button.open .chevron {
+  transform: rotate(180deg);
+}
+
+/* ── Color options dropdown ──────────────────────────────────────────────── */
+.color-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: 100;
+  max-height: min(280px, 55vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: dropdown-open 0.15s ease;
+}
+
+@keyframes dropdown-open {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.color-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: var(--text);
+  transition: background var(--transition);
+  min-height: 44px; /* WCAG touch target */
+}
+
+.color-option:hover {
+  background: var(--surface-2);
+}
+
+.color-option.selected {
+  background: var(--primary-subtle);
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+.color-option .color-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid rgba(0,0,0,.15);
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.08);
+}
+
+/* ── Mobile: full-width dropdowns ────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .band-selector {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .color-button {
+    font-size: 0.82rem;
+    padding: 8px 10px;
+  }
+}

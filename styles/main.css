@@ -1,0 +1,13 @@
+/**
+ * main.css — CSS entry point.
+ *
+ * Imports base styles and each component stylesheet in cascade order.
+ * Consuming HTML only needs: <link rel="stylesheet" href="./styles/main.css">
+ */
+
+@import './base.css';
+@import './components/header.css';
+@import './components/language-selector.css';
+@import './components/tabs.css';
+@import './components/band-selector.css';
+@import './components/inverse-calculator.css';
